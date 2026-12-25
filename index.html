@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KawaiiWorld ♡</title>
+<style>
+:root {
+  --pink:#ffb6d5;
+  --purple:#d9c4ff;
+  --cream:#fff8fc;
+  --text:#805b78;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:"Trebuchet MS",sans-serif;
+  color:var(--text);
+  background:linear-gradient(135deg,#fff0f7,#f3eaff,#fff9e9);
+  min-height:100vh;
+}
+header {
+  text-align:center;
+  padding:35px 15px 25px;
+  background:linear-gradient(120deg,#ffc6df,#e3d2ff);
+  border-radius:0 0 35px 35px;
+}
+header h1 { font-size:clamp(35px,8vw,65px); margin:0; }
+header p { font-size:16px; }
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:9px;
+  padding:18px 10px;
+}
+button {
+  border:0;
+  border-radius:18px;
+  padding:12px 17px;
+  background:#fff;
+  color:#986b91;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 4px 12px #d8b5d533;
+  transition:.2s;
+}
+button:hover { transform:translateY(-3px); background:#ffe0ef; }
+main { max-width:1050px; margin:auto; padding:15px; }
+.panel {
+  background:#ffffffd9;
+  border:2px solid white;
+  border-radius:25px;
+  padding:23px;
+  margin:15px 0;
+  box-shadow:0 8px 25px #cda9d522;
+}
+.hero {
+  text-align:center;
+  padding:35px 15px;
+  background:linear-gradient(135deg,#ffe1ef,#eee3ff);
+  border-radius:28px;
+}
+.hero .mascot { font-size:85px; }
+h2 { color:#c17eae; }
+input,textarea,select {
+  width:100%;
+  border:2px solid #f4cce1;
+  border-radius:14px;
+  padding:12px;
+  margin:8px 0;
+  font:inherit;
+  color:var(--text);
+  background:#fffaff;
+}
+textarea { min-height:130px; resize:vertical; }
+.page { display:none; }
+.page.active { display:block; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
+}
+.tile {
+  background:#fff4fa;
+  border-radius:20px;
+  padding:18px;
+  text-align:center;
+}
+#messages {
+  height:250px;
+  overflow:auto;
+  background:#fff8fc;
+  border-radius:15px;
+  padding:12px;
+  margin:10px 0;
+}
+.message {
+  background:#fce4f1;
+  border-radius:15px;
+  padding:10px;
+  margin:8px 0;
+  overflow-wrap:anywhere;
+}
+.sticker { font-size:30px; cursor:pointer; padding:5px; }
+footer { text-align:center; padding:25px; }
+img.gallery-image {
+  width:100%;
+  border-radius:15px;
+  object-fit:cover;
+}
+.small { font-size:13px; opacity:.8; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎀 KawaiiWorld ♡</h1>
+  <p>Ton petit univers, tes créations, tes règles ! ✨</p>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">🏡 Accueil</button>
+  <button onclick="showPage('journal')">📔 Journal</button>
+  <button onclick="showPage('gallery')">🖼️ Galerie</button>
+  <button onclick="showPage('chat')">💬 Mini-chat</button>
+  <button onclick="showPage('assistant')">🤖 Assistant</button>
+  <button onclick="showPage('custom')">🎨 Personnaliser</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="mascot">🐰🌸</div>
+    <h2>Bienvenue dans ton monde magique !</h2>
+    <p>Un endroit tout doux pour écrire, rêver, créer et personnaliser.</p>
+    <button onclick="showPage('journal')">Ouvrir mon journal ♡</button>
+  </div>
+  <div class="panel">
+    <h2>🌷 Ton petit espace</h2>
+    <div class="grid">
+      <div class="tile">📔<h3>Mon journal</h3><p>Écris tes pensées.</p></div>
+      <div class="tile">🖼️<h3>Mes images</h3><p>Garde tes inspirations.</p></div>
+      <div class="tile">💬<h3>Mes messages</h3><p>Discute dans ton espace.</p></div>
+      <div class="tile">✨<h3>Ma créativité</h3><p>Décore ton univers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="journal" class="page">
+  <div class="panel">
+    <h2>📔 Mon journal intime</h2>
+    <p>Écris ce que tu veux garder dans ton petit carnet.</p>
+    <input id="journalTitle" placeholder="Titre de ma page...">
+    <textarea id="journalText" placeholder="Cher journal... 💗"></textarea>
+    <button onclick="saveJournal()">💾 Enregistrer ma page</button>
+    <button onclick="clearJournal()">Effacer le texte</button>
+    <p id="journalStatus" class="small"></p>
+    <h3>Mes pages enregistrées</h3>
+    <div id="journalList"></div>
+  </div>
+</section>
+
+<section id="gallery" class="page">
+  <div class="panel">
+    <h2>🖼️ Ma galerie kawaii</h2>
+    <p>Ajoute des images depuis ton appareil.</p>
+    <input type="file" id="imageInput" accept="image/*" multiple>
+    <div class="grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<section id="chat" class="page">
+  <div class="panel">
+    <h2>💬 Mon mini-chat</h2>
+    <p>Un petit espace de discussion local sur cet appareil.</p>
+    <div id="messages"></div>
+    <input id="chatInput" placeholder="Écris un message...">
+    <button onclick="sendMessage()">Envoyer ♡</button>
+  </div>
+</section>
+
+<section id="assistant" class="page">
+  <div class="panel">
+    <h2>🤖 Mon mini-assistant</h2>
+    <p>Pose une question ou demande une idée créative !</p>
+    <input id="aiInput" placeholder="Que veux-tu créer aujourd'hui ?">
+    <button onclick="askAssistant()">Demander ✨</button>
+    <div id="aiAnswer" class="message">Coucou ! Je suis ton petit assistant à règles simples. 🌸</div>
+    <p class="small">Cette version fonctionne sans IA connectée. Une vraie IA nécessitera un service sécurisé.</p>
+  </div>
+</section>
+
+<section id="custom" class="page">
+  <div class="panel">
+    <h2>🎨 Personnalise ton monde</h2>
+    <label>Couleur principale</label>
+    <input type="color" id="mainColor" value="#ffb6d5">
+    <label>Couleur secondaire</label>
+    <input type="color" id="secondColor" value="#d9c4ff">
+    <label>Décoration</label>
+    <div>
+      <span class="sticker" onclick="addSticker('🎀')">🎀</span>
+      <span class="sticker" onclick="addSticker('🌸')">🌸</span>
+      <span class="sticker" onclick="addSticker('⭐')">⭐</span>
+      <span class="sticker" onclick="addSticker('🐰')">🐰</span>
+      <span class="sticker" onclick="addSticker('🍓')">🍓</span>
+      <span class="sticker" onclick="addSticker('🧸')">🧸</span>
+    </div>
+    <div id="decorations" class="message">Tes décorations apparaîtront ici !</div>
+    <button onclick="applyTheme()">Appliquer mon thème</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Fait avec amour et des paillettes ♡ ✨
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id === 'journal') renderJournals();
+}
+
+function getJournals() {
+  try { return JSON.parse(localStorage.getItem('kw_journals') || '[]'); }
+  catch { return []; }
+}
+
+function saveJournal() {
+  const title = document.getElementById('journalTitle').value.trim();
+  const content = document.getElementById('journalText').value.trim();
+  if(!title && !content) {
+    document.getElementById('journalStatus').textContent = 'Écris quelque chose avant de sauvegarder !';
+    return;
+  }
+  const pages = getJournals();
+  pages.unshift({title: title || 'Ma page sans titre', content, date: new Date().toLocaleString('fr-FR')});
+  localStorage.setItem('kw_journals', JSON.stringify(pages));
+  document.getElementById('journalStatus').textContent = 'Page enregistrée ! 💗';
+  renderJournals();
+}
+
+function renderJournals() {
+  const list = document.getElementById('journalList');
+  list.innerHTML = '';
+  getJournals().forEach((page, index) => {
+    const card = document.createElement('div');
+    card.className = 'tile';
+    const title = document.createElement('h3');
+    title.textContent = page.title;
+    const date = document.createElement('p');
+    date.textContent = page.date;
+    const content = document.createElement('p');
+    content.textContent = page.content;
+    const remove = document.createElement('button');
+    remove.textContent = 'Supprimer';
+    remove.onclick = () => {
+      const pages = getJournals();
+      pages.splice(index, 1);
+      localStorage.setItem('kw_journals', JSON.stringify(pages));
+      renderJournals();
+    };
+    card.append(title, date, content, remove);
+    list.appendChild(card);
+  });
+}
+
+function clearJournal() {
+  document.getElementById('journalTitle').value = '';
+  document.getElementById('journalText').value = '';
+}
+
+document.getElementById('imageInput').addEventListener('change', event => {
+  const grid = document.getElementById('galleryGrid');
+  [...event.target.files].forEach(file => {
+    if(!file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+      const img = document.createElement('img');
+      img.className = 'gallery-image';
+      img.src = reader.result;
+      img.alt = 'Image de ma galerie';
+      const remove = document.createElement('button');
+      remove.textContent = 'Retirer';
+      remove.onclick = () => tile.remove();
+      tile.append(img, remove);
+      grid.appendChild(tile);
+    };
+    reader.readAsDataURL(file);
+  });
+  event.target.value = '';
+});
+
+function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+  const message = document.createElement('div');
+  message.className = 'message';
+  message.textContent = text;
+  document.getElementById('messages').appendChild(message);
+  input.value = '';
+}
+
+function askAssistant() {
+  const question = document.getElementById('aiInput').value.trim();
+  const answer = document.getElementById('aiAnswer');
+  if(!question) {
+    answer.textContent = 'Écris une question pour commencer ! 🌸';
+    return;
+  }
+  const q = question.toLowerCase();
+  let response = 'Quelle jolie idée ! Tu pourrais la décorer avec des fleurs, des étoiles et des couleurs pastel. 🎀';
+  if(q.includes('bonjour') || q.includes('coucou')) response = 'Coucou ! Bienvenue dans KawaiiWorld ! 🐰';
+  else if(q.includes('journal')) response = 'Tu peux ouvrir ton journal et écrire une petite page sur ta journée. 📔';
+  else if(q.includes('couleur')) response = 'Essaie le rose pastel, le lilas ou le bleu ciel ! 🌈';
+  else if(q.includes('idée')) response = 'Crée une page de souvenirs, un moodboard ou une liste de rêves ! ✨';
+  answer.textContent = response;
+}
+
+function addSticker(sticker) {
+  const area = document.getElementById('decorations');
+  area.textContent += ' ' + sticker;
+}
+
+function applyTheme() {
+  const pink = document.getElementById('mainColor').value;
+  const purple = document.getElementById('secondColor').value;
+  document.documentElement.style.setProperty('--pink', pink);
+  document.documentElement.style.setProperty('--purple', purple);
+  document.querySelector('header').style.background = `linear-gradient(120deg,${pink},${purple})`;
+  document.querySelectorAll('button').forEach(button => button.style.backgroundColor = pink);
+  localStorage.setItem('kw_theme', JSON.stringify({pink, purple}));
+}
+
+try {
+  const theme = JSON.parse(localStorage.getItem('kw_theme') || 'null');
+  if(theme) {
+    document.getElementById('mainColor').value = theme.pink;
+    document.getElementById('secondColor').value = theme.purple;
+    document.documentElement.style.setProperty('--pink', theme.pink);
+    document.documentElement.style.setProperty('--purple', theme.purple);
+    document.querySelector('header').style.background = `linear-gradient(120deg,${theme.pink},${theme.purple})`;
+  }
+} catch {}
+
+renderJournals();
+</script>
+</body>
+</html>
